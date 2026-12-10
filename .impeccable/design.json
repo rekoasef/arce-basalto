@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Arce & Basalto",
+  "extensions": {
+    "colorMeta": {
+      "hormigon-950": {
+        "role": "neutral",
+        "displayName": "Shadow Concrete",
+        "tonalRamp": [
+          "#151413",
+          "#1d1c1a",
+          "#232120",
+          "#2a2825",
+          "#3b3834",
+          "#55514b",
+          "#aaa39a",
+          "#eee9e1"
+        ]
+      },
+      "hormigon-900": {
+        "role": "neutral",
+        "displayName": "Board-Formed Charcoal",
+        "tonalRamp": [
+          "#151413",
+          "#1d1c1a",
+          "#232120",
+          "#2a2825",
+          "#3b3834",
+          "#55514b",
+          "#aaa39a",
+          "#eee9e1"
+        ]
+      },
+      "hormigon-850": {
+        "role": "neutral",
+        "displayName": "Formwork Panel",
+        "tonalRamp": [
+          "#151413",
+          "#1d1c1a",
+          "#232120",
+          "#2a2825",
+          "#3b3834",
+          "#55514b",
+          "#aaa39a",
+          "#eee9e1"
+        ]
+      },
+      "hormigon-600": {
+        "role": "neutral",
+        "displayName": "Tie-Rod Grey",
+        "tonalRamp": [
+          "#151413",
+          "#1d1c1a",
+          "#232120",
+          "#2a2825",
+          "#3b3834",
+          "#55514b",
+          "#aaa39a",
+          "#eee9e1"
+        ]
+      },
+      "losa": {
+        "role": "neutral",
+        "displayName": "Daylight Slab",
+        "tonalRamp": [
+          "#3b3834",
+          "#55514b",
+          "#7a746b",
+          "#a39c91",
+          "#bdb5a8",
+          "#cbc4b8",
+          "#d8d2c8",
+          "#eee9e1"
+        ]
+      },
+      "losa-2": {
+        "role": "neutral",
+        "displayName": "Shaded Slab",
+        "tonalRamp": [
+          "#3b3834",
+          "#55514b",
+          "#7a746b",
+          "#a39c91",
+          "#bdb5a8",
+          "#cbc4b8",
+          "#d8d2c8",
+          "#eee9e1"
+        ]
+      },
+      "losa-3": {
+        "role": "neutral",
+        "displayName": "Deep Slab",
+        "tonalRamp": [
+          "#3b3834",
+          "#55514b",
+          "#7a746b",
+          "#a39c91",
+          "#bdb5a8",
+          "#cbc4b8",
+          "#d8d2c8",
+          "#eee9e1"
+        ]
+      },
+      "cal": {
+        "role": "neutral",
+        "displayName": "Lime Wash",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272625",
+          "#464542",
+          "#686662",
+          "#8c8984",
+          "#b1ada7",
+          "#d5d0c9",
+          "#f3eee6"
+        ]
+      },
+      "gris": {
+        "role": "neutral",
+        "displayName": "Aggregate Grey",
+        "tonalRamp": [
+          "#0d0b09",
+          "#292622",
+          "#48443f",
+          "#6a655f",
+          "#8e8880",
+          "#b4ada4",
+          "#d6d0c8",
+          "#f3eee6"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464543",
+          "#676664",
+          "#8a8988",
+          "#aeaead",
+          "#d1d1d0",
+          "#efeeee"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Pencil Ink",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2a2620",
+          "#49443d",
+          "#6a655f",
+          "#8d8883",
+          "#b1ada8",
+          "#d3d0cc",
+          "#f0eeea"
+        ]
+      },
+      "ambar": {
+        "role": "primary",
+        "displayName": "Low Sun Amber",
+        "tonalRamp": [
+          "#3a2000",
+          "#603c00",
+          "#7a470a",
+          "#b67b24",
+          "#e59d37",
+          "#eba23a",
+          "#f5be6a",
+          "#ffe297"
+        ]
+      },
+      "ambar-claro": {
+        "role": "primary",
+        "displayName": "Glare Amber",
+        "tonalRamp": [
+          "#3a2000",
+          "#603c00",
+          "#7a470a",
+          "#b67b24",
+          "#e59d37",
+          "#eba23a",
+          "#f5be6a",
+          "#ffe297"
+        ]
+      },
+      "ambar-hondo": {
+        "role": "primary",
+        "displayName": "Burnt Amber",
+        "tonalRamp": [
+          "#3a2000",
+          "#603c00",
+          "#7a470a",
+          "#b67b24",
+          "#e59d37",
+          "#eba23a",
+          "#f5be6a",
+          "#ffe297"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero statement only; Source Serif 4, optical sizing, balanced wrap."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per section; final phrase in <em> turns amber, upright."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-heads, project names, logo, index row names."
+      },
+      "title-ui": {
+        "displayName": "Title UI",
+        "purpose": "Service-card and process-step titles in Archivo."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lead and card copy; max 62ch, pretty wrap."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tracked caps for buttons, spec keys, table heads, stat captions, photo readouts. Never a kicker."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Tabular lining figures for m², years, phones, plan levels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "preview-lift",
+        "value": "0 24px 48px -16px rgb(0 0 0 / 0.7)",
+        "purpose": "Floating photo preview on works-index row hover only."
+      },
+      {
+        "name": "live-dot-halo",
+        "value": "0 0 0 4px rgb(235 162 58 / 0.18)",
+        "purpose": "The 'En obra' state dot only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrances, underline draws, arrow nudges, nav state."
+      },
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Plan lines drawing on load."
+      },
+      {
+        "name": "levantar",
+        "value": "translateY(14px)+opacity 900ms ease-out-expo, 90ms stagger",
+        "purpose": "Load entrance of hero copy and swapped panels."
+      },
+      {
+        "name": "luz-rasante",
+        "value": "clip-path inset(0 100% 0 0)->inset(0) + brightness(0.55->1); scroll view() entry 0-70%, or 1100ms",
+        "purpose": "Raking-light sweep on photos."
+      },
+      {
+        "name": "asomar",
+        "value": "translateY(18px)+opacity; scroll view() entry 0-45%",
+        "purpose": "Scroll reveal of headings, cards, rows."
+      },
+      {
+        "name": "trazar",
+        "value": "stroke-dashoffset 1->0; 1600ms ease-out-quart from 500ms on load, or scroll entry 10%-cover 45%",
+        "purpose": "Plan lines drawing themselves."
+      },
+      {
+        "name": "state",
+        "value": "200ms colors; 300ms borders/transforms; 500ms underlines",
+        "purpose": "Hover and selection transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "shell",
+        "value": "1360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one amber action per view, square, tracked caps, sliding arrow.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Agendá una primera reunión <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;background:var(--color-ambar,#eba23a);color:var(--color-hormigon-950,#151413);font-family:Archivo,system-ui,sans-serif;font-size:0.75rem;font-weight:600;font-variation-settings:'wdth' 88;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border-radius:0;transition:background-color 200ms}.ds-btn-primary svg{transition:transform 300ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-primary:hover{background:var(--color-ambar-claro,#f5be6a)}.ds-btn-primary:hover svg{transform:translateX(4px)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-ambar,#eba23a);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Link",
+      "kind": "button",
+      "refersTo": "link-secondary",
+      "description": "Caps text link with a quiet underline that turns amber.",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-link\" href=\"#\">Ver obras</a></div>",
+      "css": ".ds-dark{background:#1d1c1a;padding:24px}.ds-link{color:#eee9e1;font-family:Archivo,system-ui,sans-serif;font-size:0.75rem;font-weight:600;font-variation-settings:'wdth' 88;letter-spacing:0.16em;text-transform:uppercase;text-decoration:underline;text-decoration-color:rgb(238 233 225 / 0.35);text-decoration-thickness:1px;text-underline-offset:0.5em;transition:text-decoration-color 200ms}.ds-link:hover{text-decoration-color:#eba23a}.ds-link:focus-visible{outline:2px solid #eba23a;outline-offset:3px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Dark concrete field, 2px radius, amber focus border and caret.",
+      "html": "<div class=\"ds-dark\"><label class=\"ds-label\" for=\"ds-f\">Nombre y apellido</label><input id=\"ds-f\" class=\"ds-field\" placeholder=\"Barrio o localidad\"></div>",
+      "css": ".ds-dark{background:#232120;padding:24px}.ds-label{display:block;margin-bottom:8px;font-family:Archivo,system-ui,sans-serif;font-size:0.9rem;color:rgb(238 233 225 / 0.85)}.ds-field{width:100%;border:1px solid #55514b;background:rgb(21 20 19 / 0.6);color:#eee9e1;padding:0.85rem 1rem;font:400 1rem Archivo,system-ui,sans-serif;border-radius:2px;caret-color:#eba23a;transition:border-color 200ms,background-color 200ms}.ds-field::placeholder{color:#8c857c}.ds-field:hover{border-color:#6d685f}.ds-field:focus{outline:none;border-color:#eba23a;background:rgb(21 20 19 / 0.9)}"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Thin strip on concrete; active section draws an amber underline; compact amber Contacto CTA.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-logo\">Arce <b>&amp;</b> Basalto</span><ul><li><a href=\"#\" class=\"on\">Obras</a></li><li><a href=\"#\">Servicios</a></li><li><a href=\"#\">Estudio</a></li><li><a href=\"#\">Proceso</a></li></ul><a href=\"#\" class=\"ds-nav-cta\">Contacto</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:40px;height:72px;padding:0 32px;background:rgb(29 28 26 / 0.88);border-bottom:1px solid rgb(255 255 255 / 0.07);backdrop-filter:blur(12px)}.ds-logo{font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:1.55rem;letter-spacing:-0.015em;color:#eee9e1;margin-right:auto}.ds-logo b{font-weight:500;color:#eba23a}.ds-nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}.ds-nav ul a{position:relative;padding:8px 0;font-family:Archivo,system-ui,sans-serif;font-size:0.94rem;color:rgb(238 233 225 / 0.72);text-decoration:none;transition:color 200ms}.ds-nav ul a::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#eba23a;transform:scaleX(0);transform-origin:left;transition:transform 500ms cubic-bezier(0.16,1,0.3,1)}.ds-nav ul a:hover,.ds-nav ul a.on{color:#eee9e1}.ds-nav ul a.on::after{transform:scaleX(1)}.ds-nav-cta{padding:12px 20px;background:#eba23a;color:#151413;font-family:Archivo,system-ui,sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:background-color 200ms}.ds-nav-cta:hover{background:#f5be6a}.ds-nav a:focus-visible{outline:2px solid #eba23a;outline-offset:3px}"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card-service",
+      "description": "Dark outlined card over photography: amber line icon, title, copy, arrow.",
+      "html": "<div class=\"ds-photo\"><a class=\"ds-card\" href=\"#\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-ic\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><h3>Vivienda nueva</h3><p>Casas de hormigón, ladrillo y madera, desde el terreno vacío.</p><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" class=\"ds-arrow\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-photo{background:linear-gradient(135deg,#3b3834,#151413);padding:32px}.ds-card{display:flex;flex-direction:column;max-width:280px;padding:28px;border:1px solid rgb(255 255 255 / 0.16);background:rgb(29 28 26 / 0.7);backdrop-filter:blur(6px);color:#eee9e1;text-decoration:none;transition:border-color 300ms,background-color 300ms}.ds-ic{color:#eba23a}.ds-card h3{margin:24px 0 0;font:500 1.2rem/1.375 Archivo,system-ui,sans-serif}.ds-card p{margin:8px 0 0;font:400 0.95rem/1.625 Archivo,system-ui,sans-serif;color:#aaa39a}.ds-arrow{margin-top:24px;color:rgb(238 233 225 / 0.8);transition:transform 300ms cubic-bezier(0.16,1,0.3,1),color 300ms}.ds-card:hover{border-color:rgb(235 162 58 / 0.7);background:rgb(29 28 26 / 0.9)}.ds-card:hover .ds-arrow{transform:translateX(6px);color:#eba23a}.ds-card:focus-visible{outline:2px solid #eba23a;outline-offset:3px}"
+    },
+    {
+      "name": "Spec Rows",
+      "kind": "custom",
+      "refersTo": "panel-spotlight",
+      "description": "Key/value ficha: amber tracked keys, ruled rows, on a formwork panel.",
+      "html": "<dl class=\"ds-spec\"><div><dt>Tipo</dt><dd>Vivienda nueva</dd></div><div><dt>Alcance</dt><dd>Proyecto, permisos y obra llave en mano</dd></div><div><dt>Superficie</dt><dd>520 m² cubiertos</dd></div></dl>",
+      "css": ".ds-spec{margin:0;padding:40px;background:#232120;border:1px solid rgb(255 255 255 / 0.08)}.ds-spec div{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid rgb(255 255 255 / 0.09)}.ds-spec div:last-child{border-bottom:1px solid rgb(255 255 255 / 0.09)}.ds-spec dt{font:600 0.68rem Archivo,system-ui,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#eba23a}.ds-spec dd{margin:0;font:400 0.98rem Archivo,system-ui,sans-serif;color:#eee9e1;font-variant-numeric:tabular-nums lining-nums}"
+    },
+    {
+      "name": "Round CTA Badge",
+      "kind": "button",
+      "refersTo": "badge-round",
+      "description": "Burnt Amber disc with offset ring on pale slab; the collage's call to action.",
+      "html": "<div class=\"ds-losa\"><a class=\"ds-badge\" href=\"#\"><span>Ver el<br>proceso<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/></svg></span></a></div>",
+      "css": ".ds-losa{background:#d8d2c8;padding:32px}.ds-badge{display:grid;place-items:center;width:128px;height:128px;border-radius:9999px;background:#7a470a;color:#d8d2c8;text-decoration:none;box-shadow:0 0 0 6px #d8d2c8,0 0 0 7px rgb(122 71 10 / 0.4);transition:background-color 300ms}.ds-badge span{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:600 0.66rem/1.25 Archivo,system-ui,sans-serif;letter-spacing:0.16em;text-transform:uppercase}.ds-badge svg{transition:transform 300ms cubic-bezier(0.16,1,0.3,1)}.ds-badge:hover{background:#1b1a18}.ds-badge:hover svg{transform:translateY(4px)}.ds-badge:focus-visible{outline:2px solid #eba23a;outline-offset:10px}"
+    },
+    {
+      "name": "State Chip",
+      "kind": "chip",
+      "refersTo": "",
+      "description": "Dot + label for work state: delivered, on site (amber, halo), in project (hollow).",
+      "html": "<div class=\"ds-dark\"><span class=\"ds-chip\"><i class=\"d1\"></i>Entregada</span><span class=\"ds-chip live\"><i class=\"d2\"></i>En obra</span><span class=\"ds-chip\"><i class=\"d3\"></i>En proyecto</span></div>",
+      "css": ".ds-dark{background:#1d1c1a;padding:24px;display:flex;gap:20px;color:#eee9e1}.ds-chip{display:inline-flex;align-items:center;gap:8px;font:400 0.85rem Archivo,system-ui,sans-serif;white-space:nowrap}.ds-chip i{width:8px;height:8px;border-radius:9999px}.d1{background:#eee9e1}.d2{background:#eba23a;box-shadow:0 0 0 4px rgb(235 162 58 / 0.18)}.d3{border:1px solid #aaa39a}.ds-chip.live{color:#eba23a}"
+    },
+    {
+      "name": "Dimension Tick",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Drawing-layer cota: 1px line with 45° end marks, over a tabular readout.",
+      "html": "<div class=\"ds-dark\"><div class=\"ds-cota\"></div><p class=\"ds-cap\">Casa Las Lomas · San Isidro</p><p class=\"ds-read\">412 m² · Proyecto y obra · 2025</p></div>",
+      "css": ".ds-dark{background:#1d1c1a;padding:32px;width:17rem;color:rgb(238 233 225 / 0.8)}.ds-cota{position:relative;height:1px;background:#eba23a;color:#eba23a;margin-bottom:12px}.ds-cota::before,.ds-cota::after{content:'';position:absolute;top:-5px;width:1px;height:11px;background:currentColor;transform:rotate(45deg)}.ds-cota::before{left:0}.ds-cota::after{right:0}.ds-cap{margin:0;font:600 0.64rem Archivo,system-ui,sans-serif;letter-spacing:0.16em;text-transform:uppercase}.ds-read{margin:4px 0 0;font:400 0.85rem Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:rgb(238 233 225 / 0.7)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Hormigón visto al atardecer",
+    "overview": "The site is cast in board-formed concrete. Charcoal slabs carry faint horizontal plank seams every 7.5rem over a fine mineral grain; a few quiet sections switch to pale daylight concrete. Warm low sun is the only colour that is not stone: it falls on the last phrase of a headline, on the one action that matters, and on the architect's line drawing registered over built photography. Sections meet on diagonal cuts, like slabs poured at an angle, never on flat horizontal seams.\n\nDensity is calm and architectural: one large serif statement per section, generous concrete around it, then precise data set in tracked caps and tabular figures. Photography of finished buildings at dusk does the persuading; the system's job is to frame it and to overlay the drawing that proves design survives construction. Premium is reached through restraint and measurement, not ornament.\n\nThe build honours three binding reference comps supplied by the user (dark premium site with amber serif accents and outlined service cards; diagonal cuts and value pillars; warm collage with a round CTA badge and numeric stats). Those structures are part of the system, not exceptions to it.",
+    "keyCharacteristics": [
+      "Two concrete grounds: charcoal board-formed (default) and pale slab (daylight sections), both with plank seams and grain.",
+      "Amber as light: final headline phrase, primary action, plan lines, active indicators, spec labels.",
+      "Serif display set large and tight; narrow tracked grotesk caps for every label, readout and button.",
+      "Diagonal 4.5vw cuts between sections.",
+      "A drawing layer of thin plan lines, level markers, section-cut bubbles and dimension ticks, registered over photos and drawing itself on load or scroll.",
+      "Square corners everywhere; circles only for markers and the round CTA badge."
+    ],
+    "rules": [
+      {
+        "name": "The Low Sun Rule",
+        "body": "Amber is light, not paint. It never fills a section, a card or a large surface; it appears as a phrase, a line, a label, a single button per view. On pale concrete it always deepens to Burnt Amber.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Slabs Rule",
+        "body": "Every section sits on one of the two concrete grounds (charcoal or pale) or on a darkened photograph. No third ground colour, no white, no gradients as backgrounds; gradients exist only as scrims over photos.",
+        "section": "colors"
+      },
+      {
+        "name": "The Last Phrase Rule",
+        "body": "A headline is one sentence whose closing clause carries the colour. Never two coloured phrases, never colour on the opening.",
+        "section": "typography"
+      },
+      {
+        "name": "The Title Block Rule",
+        "body": "Tracked caps label data, controls and photo readouts. They never sit above a heading as a kicker or eyebrow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Poured Not Lifted Rule",
+        "body": "Surfaces never float at rest. A shadow appears only on a transient hover preview.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every section on charcoal board-formed concrete, pale slab concrete, or a scrimmed photograph.",
+      "**Do** end each section headline with one amber phrase in `<em>` (Burnt Amber on pale slab).",
+      "**Do** join sections with the 4.5vw diagonal cut and its matching 4.5vw overlap.",
+      "**Do** set labels, buttons, spec keys and readouts in Archivo tracked caps (0.16em, width 88) and figures in tabular lining numerals.",
+      "**Do** keep corners square; use circles only for markers, state dots and the round CTA badge.",
+      "**Do** register line drawings to the photo frame so lines sit on the building at every size, and let them draw themselves.",
+      "**Do** use Lucide line icons at a light stroke (1.1–1.4), in Lime Wash or amber."
+    ],
+    "donts": [
+      "**Don't** fill large areas with amber; it is light, a line or one action per view.",
+      "**Don't** use Low Sun Amber as text on pale slab; deepen it to Burnt Amber.",
+      "**Don't** put tracked caps above a heading as a kicker or eyebrow.",
+      "**Don't** add resting drop shadows or lifted cards; depth is material and scrim.",
+      "**Don't** round cards, buttons, panels or photos.",
+      "**Don't** italicise the emphasised headline phrase; it stays upright and changes colour only."
+    ]
+  }
+}

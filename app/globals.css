@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-serif);
+  --font-body: var(--font-archivo);
+
+  /* Board-formed concrete, dark */
+  --color-hormigon-950: #151413;
+  --color-hormigon-900: #1d1c1a;
+  --color-hormigon-850: #232120;
+  --color-hormigon-800: #2a2825;
+  --color-hormigon-700: #3b3834;
+  --color-hormigon-600: #55514b;
+
+  /* Concrete, pale (daylight slab) */
+  --color-losa: #d8d2c8;
+  --color-losa-2: #cbc4b8;
+  --color-losa-3: #bdb5a8;
+
+  /* Ink */
+  --color-cal: #eee9e1;
+  --color-gris: #aaa39a;
+  --color-tinta: #1b1a18;
+  --color-tinta-2: #4f4a43;
+
+  /* Low sun */
+  --color-ambar: #eba23a;
+  --color-ambar-claro: #f5be6a;
+  --color-ambar-hondo: #7a470a;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background: var(--color-hormigon-900);
+  scrollbar-color: var(--color-hormigon-600) var(--color-hormigon-950);
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-feature-settings: "kern", "liga";
+  font-variation-settings: "wdth" 100;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ambar);
+  color: var(--color-hormigon-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ambar);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--color-ambar);
+}
+
+/* ---------- type ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.display em {
+  font-style: normal;
+  color: var(--color-ambar);
+}
+
+.on-losa .display em {
+  color: var(--color-ambar-hondo);
+}
+
+/* Tracked caps: data labels, nav, buttons (never a kicker above a heading) */
+.caps {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 88;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.measure {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ---------- material: board-formed concrete ---------- */
+
+/* Plank seams every 7.5rem over a fine concrete grain */
+.encofrado {
+  background-color: var(--color-hormigon-900);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(7.5rem - 1px),
+      rgb(255 255 255 / 0.035) calc(7.5rem - 1px) 7.5rem
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:
+    100% 7.5rem,
+    240px 240px;
+}
+
+.encofrado-losa {
+  background-color: var(--color-losa);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(7.5rem - 1px),
+      rgb(60 50 40 / 0.07) calc(7.5rem - 1px) 7.5rem
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.17  0 0 0 0 0.14  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:
+    100% 7.5rem,
+    240px 240px;
+}
+
+/* Diagonal cuts between slabs (four-point polygons) */
+.corte-abajo {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
+}
+.corte-arriba {
+  clip-path: polygon(0 4.5vw, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Dimension tick: a short plan line with end marks */
+.cota {
+  position: relative;
+  height: 1px;
+  background: currentColor;
+}
+.cota::before,
+.cota::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 11px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.cota::before {
+  left: 0;
+}
+.cota::after {
+  right: 0;
+}
+
+/* ---------- motion: raking light ---------- */
+
+@keyframes levantar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.entrada > * {
+  animation: levantar 900ms var(--ease-out-expo) both;
+}
+.entrada > *:nth-child(2) {
+  animation-delay: 90ms;
+}
+.entrada > *:nth-child(3) {
+  animation-delay: 180ms;
+}
+.entrada > *:nth-child(4) {
+  animation-delay: 270ms;
+}
+
+@keyframes luz-rasante {
+  from {
+    clip-path: inset(0 100% 0 0);
+    filter: brightness(0.55);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes asomar {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Content is visible by default; browsers with scroll timelines get the sweep */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-still]) .barrido {
+      animation: luz-rasante linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    html:not([data-still]) .asoma {
+      animation: asomar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada > * {
+    animation: none;
+  }
+}
+
+/* Plan lines draw themselves: on load in the hero, on scroll in the comparison */
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .trazo-carga path {
+    stroke-dasharray: 1;
+    animation: trazar 1600ms var(--ease-out-quart) 500ms both;
+  }
+  html:not([data-still]) .trazo-carga path:nth-child(2n) {
+    animation-delay: 700ms;
+  }
+  html:not([data-still]) .trazo-carga path:nth-child(3n) {
+    animation-delay: 900ms;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-still]) .trazo path {
+      stroke-dasharray: 1;
+      animation: trazar linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+/* ---------- form fields ---------- */
+
+.campo {
+  width: 100%;
+  border: 1px solid var(--color-hormigon-600);
+  background: rgb(21 20 19 / 0.6);
+  color: var(--color-cal);
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  border-radius: 2px;
+  transition:
+    border-color 200ms,
+    background-color 200ms;
+}
+.campo::placeholder {
+  color: #8c857c;
+}
+.campo:hover {
+  border-color: #6d685f;
+}
+.campo:focus {
+  outline: none;
+  border-color: var(--color-ambar);
+  background: rgb(21 20 19 / 0.9);
+}
+.campo[aria-invalid="true"] {
+  border-color: #e0735a;
+}
+select.campo {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%23eba23a' stroke-width='1.5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+select.campo option {
+  background: var(--color-hormigon-850);
+  color: var(--color-cal);
+}
