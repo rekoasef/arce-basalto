@@ -184,8 +184,8 @@ export default function Page() {
                 Lo que dibujamos es <em>lo que entregamos.</em>
               </h2>
               <p className="measure asoma text-[1.05rem] leading-relaxed text-gris lg:pb-2">
-                Mové la línea: de un lado, el plano de la Casa del Cerro; del otro, la casa terminada. Calzan porque los arquitectos que la
-                dibujaron estuvieron en la obra todos los días.
+                Mové la línea: de un lado, la lámina de fachada de la Casa Las Lomas tal como salió del estudio; del otro, la casa
+                terminada. Calzan porque los arquitectos que la dibujaron estuvieron en la obra todos los días.
               </p>
             </div>
             <PlanoObra />
@@ -470,7 +470,7 @@ export default function Page() {
         <div className={`${shell} mt-14 border-t border-white/[0.08] pt-6 text-[0.8rem] leading-relaxed text-gris/90`}>
           <p>
             Sitio de demostración. Arce &amp; Basalto es una marca ficticia: obras, cifras, datos de contacto y textos son ilustrativos.
-            Fotografías de Pexels (licencia Pexels); el plano de la Casa del Cerro es un dibujo de líneas derivado de su foto.
+            Fotografías de Pexels (licencia Pexels); la lámina de fachada de la Casa Las Lomas es un dibujo ilustrativo hecho sobre su foto.
           </p>
         </div>
       </footer>

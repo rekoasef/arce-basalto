@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
-import { PlanoCasaCerro } from "@/components/plano-lineas";
-
+import { PlanoFachadaLomas } from "@/components/plano-fachada";
 
 export function PlanoObra() {
   const [pos, setPos] = useState(52);
@@ -31,43 +30,59 @@ export function PlanoObra() {
         onPointerUp={() => (dragging.current = false)}
         onPointerCancel={() => (dragging.current = false)}
       >
-        {/* Obra: the built house */}
+        {/* Obra: the built house, photographed straight on */}
         <Image
-          src="/img/obra-foto.webp"
-          alt="Casa del Cerro terminada al anochecer: dos plantas con grandes ventanales iluminados y pileta en primer plano."
+          src="/img/hero-casa-lomas.webp"
+          alt="Casa Las Lomas terminada al anochecer, vista de frente: losa de hormigón, volumen en voladizo y ventanales iluminados."
           fill
           sizes="(min-width: 1360px) 1296px, 100vw"
-          className="object-cover saturate-[0.82]"
+          className="object-cover"
           draggable={false}
         />
 
-        {/* Plano: the drawing of the same house, registered on the photo's frame */}
-        <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} aria-hidden>
-          <div className="absolute inset-0 bg-[#1a1d1f]" />
-          <Image
-            src="/img/obra-foto.webp"
-            alt=""
-            fill
-            sizes="(min-width: 1360px) 1296px, 100vw"
-            className="object-cover opacity-[0.12] grayscale"
-            draggable={false}
-          />
+        {/* Plano: the architect's sheet of the same facade, registered on the photo's frame */}
+        <div className="absolute inset-0 bg-[#f3f0ea]" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} aria-hidden>
           <div
-            className="absolute inset-0 opacity-70"
+            className="absolute inset-0"
             style={{
               backgroundImage:
-                "linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px)",
+                "linear-gradient(rgb(36 34 31 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(36 34 31 / 0.045) 1px, transparent 1px)",
               backgroundSize: "2.5% 3.75%",
             }}
           />
-          <PlanoCasaCerro className="absolute inset-0 h-full w-full" />
-          <p className="caps absolute top-4 left-4 text-[0.66rem] text-cal/85 sm:top-6 sm:left-6">
-            Plano<span className="max-sm:hidden"> · perspectiva · cotas en m</span>
-          </p>
+          <PlanoFachadaLomas className="absolute inset-0 h-full w-full" />
+          {/* sheet frame */}
+          <div className="pointer-events-none absolute inset-2.5 border border-[#24221f]/70 sm:inset-4" />
+
+          {/* Title block */}
+          <div className="absolute bottom-2.5 left-2.5 grid w-[10.5rem] grid-cols-[1fr_auto] border border-[#24221f]/70 bg-[#f3f0ea] text-[#24221f] sm:bottom-4 sm:left-4 sm:w-[19rem]">
+            <div className="col-span-2 border-b border-[#24221f]/40 px-3 py-2">
+              <p className="display text-[0.95rem] leading-none sm:text-[1.05rem]">
+                Arce <span className="text-ambar-hondo">&amp;</span> Basalto
+              </p>
+              <p className="caps mt-1 text-[0.55rem] tracking-[0.14em] text-[#6a645b] max-sm:hidden">Arquitectura y construcción</p>
+            </div>
+            <div className="border-r border-b border-[#24221f]/40 px-3 py-1.5 max-sm:hidden">
+              <p className="caps text-[0.5rem] text-[#6a645b]">Obra</p>
+              <p className="text-[0.78rem] leading-tight">Casa Las Lomas · San Isidro</p>
+            </div>
+            <div className="border-[#24221f]/40 px-3 py-1.5 max-sm:border-r sm:border-b">
+              <p className="caps text-[0.5rem] text-[#6a645b]">Lámina</p>
+              <p className="tabular text-[0.78rem] leading-tight font-semibold">A-04</p>
+            </div>
+            <div className="border-r border-[#24221f]/40 px-3 py-1.5 max-sm:hidden">
+              <p className="caps text-[0.5rem] text-[#6a645b]">Plano</p>
+              <p className="text-[0.78rem] leading-tight">Vista frontal</p>
+            </div>
+            <div className="px-3 py-1.5">
+              <p className="caps text-[0.5rem] text-[#6a645b]">Esc.</p>
+              <p className="tabular text-[0.78rem] leading-tight">1:100</p>
+            </div>
+          </div>
         </div>
 
-        <p className="caps pointer-events-none absolute right-4 bottom-4 text-[0.66rem] text-cal [text-shadow:0_1px_8px_rgb(0_0_0/0.8)] sm:top-6 sm:right-6 sm:bottom-auto">
-          Obra<span className="max-sm:hidden"> · entregada 2024</span>
+        <p className="caps pointer-events-none absolute top-4 right-4 text-[0.66rem] text-cal [text-shadow:0_1px_8px_rgb(0_0_0/0.8)] sm:top-6 sm:right-6">
+          Obra<span className="max-sm:hidden"> · entregada 2025</span>
         </p>
 
         {/* The divider */}
@@ -96,7 +111,7 @@ export function PlanoObra() {
 
       <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[0.9rem] text-gris">
         <span>
-          <span className="text-cal">Casa del Cerro</span> · Pilar · 386 m² · Proyecto y obra Arce &amp; Basalto
+          <span className="text-cal">Casa Las Lomas</span> · San Isidro · 412 m² · Proyecto y obra Arce &amp; Basalto
         </span>
         <span className="caps text-[0.66rem]">Arrastrá la línea o usá las flechas</span>
       </figcaption>
