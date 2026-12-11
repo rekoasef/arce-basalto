@@ -1,3 +1,7 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+
 /*
  * Vista frontal (elevation) of Casa Las Lomas, drawn as an architect's sheet:
  * ink on paper, concrete hatch, glazing with reflection strokes, ground line with soil hatch,
@@ -56,8 +60,44 @@ const ejes: [string, number][] = [
 
 const cotas = ["3,95", "6,40", "5,50", "4,25", "6,05"];
 
-export function PlanoFachadaLomas({ className = "" }: { className?: string }) {
+export function PlanoFachadaLomas({
+  titulo,
+  nota,
+  decimal = ",",
+  className = "",
+}: {
+  titulo: string;
+  nota: string;
+  /* Dimensions are written with a comma; English sheets use a point. */
+  decimal?: string;
+  className?: string;
+}) {
+  const n = (s: string) => s.replace(",", decimal);
   const cotaY = 588;
+
+  /* The title's double rule runs exactly under the title, whatever the language: estimated for the
+     server render, then measured once the font is in. */
+  const tituloRef = useRef<SVGTextElement>(null);
+  const reglaRef = useRef<SVGGElement>(null);
+  const estimado = titulo.length * 13;
+  useLayoutEffect(() => {
+    const text = tituloRef.current;
+    const regla = reglaRef.current;
+    if (!text || !regla) return;
+    let vivo = true;
+    const ajustar = () => {
+      if (!vivo) return;
+      // getBBox includes the trailing letter-spacing; drop it so the rule ends on the last glyph.
+      const ancho = Math.round(text.getBBox().width - 2.5);
+      if (ancho > 0) regla.style.transform = `scaleX(${ancho / estimado})`;
+    };
+    ajustar();
+    document.fonts?.ready.then(ajustar);
+    return () => {
+      vivo = false;
+    };
+  }, [titulo, estimado]);
+
   return (
     <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden>
       <defs>
@@ -157,10 +197,10 @@ export function PlanoFachadaLomas({ className = "" }: { className?: string }) {
       <path d="M0 537H1200" stroke={TINTA} strokeWidth={2.6} />
 
       {/* ---------- levels ---------- */}
-      <Nivel y={182.5} label="+8,05" />
-      <Nivel y={336.5} label="+3,90" />
-      <Nivel y={480} label="±0,00" />
-      <Nivel y={537} label="−0,45" />
+      <Nivel y={182.5} label={n("+8,05")} />
+      <Nivel y={336.5} label={n("+3,90")} />
+      <Nivel y={480} label={n("±0,00")} />
+      <Nivel y={537} label={n("−0,45")} />
 
       {/* ---------- dimension chain ---------- */}
       <g stroke={TINTA} strokeWidth={0.8}>
@@ -177,22 +217,24 @@ export function PlanoFachadaLomas({ className = "" }: { className?: string }) {
       </g>
       {cotas.map((c, i) => (
         <text key={c + i} x={(ejes[i][1] + ejes[i + 1][1]) / 2} y={cotaY - 5} textAnchor="middle" fontSize={11.5} fill={TINTA} style={font}>
-          {c}
+          {n(c)}
         </text>
       ))}
       <text x={(ejes[0][1] + ejes[5][1]) / 2} y={cotaY + 29} textAnchor="middle" fontSize={11.5} fill={TINTA} style={font}>
-        26,15
+        {n("26,15")}
       </text>
 
       {/* ---------- drawing title ---------- */}
       <g>
-        <text x={334} y={690} fontSize={17} fontWeight={600} letterSpacing={2.5} fill={TINTA} style={font}>
-          VISTA FRONTAL — FACHADA NORTE
+        <text ref={tituloRef} x={334} y={690} fontSize={17} fontWeight={600} letterSpacing={2.5} fill={TINTA} style={font}>
+          {titulo}
         </text>
-        <path d="M334 699H674" stroke={TINTA} strokeWidth={1.6} />
-        <path d="M334 703H674" stroke={TINTA} strokeWidth={0.6} />
+        <g ref={reglaRef} style={{ transformOrigin: "334px 0", transformBox: "view-box" }}>
+          <path d={`M334 699h${estimado}`} stroke={TINTA} strokeWidth={1.6} />
+          <path d={`M334 703h${estimado}`} stroke={TINTA} strokeWidth={0.6} />
+        </g>
         <text x={334} y={720} fontSize={11.5} letterSpacing={1.5} fill={TINTA_2} style={font}>
-          ESC. 1:100 · COTAS Y NIVELES EN METROS
+          {nota}
         </text>
       </g>
     </svg>

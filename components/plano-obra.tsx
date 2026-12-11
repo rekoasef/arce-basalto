@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import { PlanoFachadaLomas } from "@/components/plano-fachada";
+import type { Dictionary } from "@/dictionaries";
 
-export function PlanoObra() {
+export function PlanoObra({ t, decimal }: { t: Dictionary["planoObra"]; decimal: string }) {
   const [pos, setPos] = useState(52);
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -33,7 +34,7 @@ export function PlanoObra() {
         {/* Obra: the built house, photographed straight on */}
         <Image
           src="/img/hero-casa-lomas.webp"
-          alt="Casa Las Lomas terminada al anochecer, vista de frente: losa de hormigón, volumen en voladizo y ventanales iluminados."
+          alt={t.alt}
           fill
           sizes="(min-width: 1360px) 1296px, 100vw"
           className="object-cover"
@@ -50,7 +51,7 @@ export function PlanoObra() {
               backgroundSize: "2.5% 3.75%",
             }}
           />
-          <PlanoFachadaLomas className="absolute inset-0 h-full w-full" />
+          <PlanoFachadaLomas titulo={t.tituloLamina} nota={t.notaLamina} decimal={decimal} className="absolute inset-0 h-full w-full" />
           {/* sheet frame */}
           <div className="pointer-events-none absolute inset-2.5 border border-[#24221f]/70 sm:inset-4" />
 
@@ -60,29 +61,30 @@ export function PlanoObra() {
               <p className="display text-[0.95rem] leading-none sm:text-[1.05rem]">
                 Arce <span className="text-ambar-hondo">&amp;</span> Basalto
               </p>
-              <p className="caps mt-1 text-[0.55rem] tracking-[0.14em] text-[#6a645b] max-sm:hidden">Arquitectura y construcción</p>
+              <p className="caps mt-1 text-[0.55rem] tracking-[0.14em] text-[#6a645b] max-sm:hidden">{t.marca}</p>
             </div>
             <div className="border-r border-b border-[#24221f]/40 px-3 py-1.5 max-sm:hidden">
-              <p className="caps text-[0.5rem] text-[#6a645b]">Obra</p>
+              <p className="caps text-[0.5rem] text-[#6a645b]">{t.obra}</p>
               <p className="text-[0.78rem] leading-tight">Casa Las Lomas · San Isidro</p>
             </div>
             <div className="border-[#24221f]/40 px-3 py-1.5 max-sm:border-r sm:border-b">
-              <p className="caps text-[0.5rem] text-[#6a645b]">Lámina</p>
+              <p className="caps text-[0.5rem] text-[#6a645b]">{t.lamina}</p>
               <p className="tabular text-[0.78rem] leading-tight font-semibold">A-04</p>
             </div>
             <div className="border-r border-[#24221f]/40 px-3 py-1.5 max-sm:hidden">
-              <p className="caps text-[0.5rem] text-[#6a645b]">Plano</p>
-              <p className="text-[0.78rem] leading-tight">Vista frontal</p>
+              <p className="caps text-[0.5rem] text-[#6a645b]">{t.plano}</p>
+              <p className="text-[0.78rem] leading-tight">{t.vista}</p>
             </div>
             <div className="px-3 py-1.5">
-              <p className="caps text-[0.5rem] text-[#6a645b]">Esc.</p>
+              <p className="caps text-[0.5rem] text-[#6a645b]">{t.escala}</p>
               <p className="tabular text-[0.78rem] leading-tight">1:100</p>
             </div>
           </div>
         </div>
 
         <p className="caps pointer-events-none absolute top-4 right-4 text-[0.66rem] text-cal [text-shadow:0_1px_8px_rgb(0_0_0/0.8)] sm:top-6 sm:right-6">
-          Obra<span className="max-sm:hidden"> · entregada 2025</span>
+          {t.etiqueta}
+          <span className="max-sm:hidden">{t.entregada}</span>
         </p>
 
         {/* The divider */}
@@ -101,8 +103,8 @@ export function PlanoObra() {
           step={1}
           value={Math.round(pos)}
           onChange={(e) => setPos(Number(e.target.value))}
-          aria-label="Comparar plano y obra terminada"
-          aria-valuetext={`${Math.round(pos)}% plano`}
+          aria-label={t.rango}
+          aria-valuetext={t.rangoValor.replace("{n}", String(Math.round(pos)))}
           className="peer absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
           style={{ pointerEvents: "none" }}
         />
@@ -111,9 +113,10 @@ export function PlanoObra() {
 
       <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[0.9rem] text-gris">
         <span>
-          <span className="text-cal">Casa Las Lomas</span> · San Isidro · 412 m² · Proyecto y obra Arce &amp; Basalto
+          <span className="text-cal">Casa Las Lomas</span>
+          {t.pie}
         </span>
-        <span className="caps text-[0.66rem]">Arrastrá la línea o usá las flechas</span>
+        <span className="caps text-[0.66rem]">{t.ayuda}</span>
       </figcaption>
     </figure>
   );

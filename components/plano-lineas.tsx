@@ -38,7 +38,8 @@ function Nivel({ x, y, label, flip = false }: { x: number; y: number; label: str
 
 /* ---------- Casa Las Lomas (hero-casa-lomas.webp), frontal view ---------- */
 
-export function PlanoCasaLomas({ className = "" }: { className?: string }) {
+export function PlanoCasaLomas({ decimal = ",", className = "" }: { decimal?: string; className?: string }) {
+  const n = (s: string) => s.replace(",", decimal);
   const edificio = [
     "M148 183H1200",
     "M165 220H1200",
@@ -81,10 +82,10 @@ export function PlanoCasaLomas({ className = "" }: { className?: string }) {
         paintOrder="stroke"
         style={{ fontFamily: "var(--font-archivo)", fontVariantNumeric: "tabular-nums" }}
       >
-        24,60
+        {n("24,60")}
       </text>
-      <Nivel x={760} y={500} label="±0,00" />
-      <Nivel x={760} y={337} label="+3,40" />
+      <Nivel x={760} y={500} label={n("±0,00")} />
+      <Nivel x={760} y={337} label={n("+3,40")} />
     </svg>
   );
 }

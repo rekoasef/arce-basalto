@@ -240,7 +240,10 @@ A 128px Burnt Amber disc on pale slab, two-line caps label and a down arrow, rin
 - **Labels:** sentence case above the field, 0.9rem at 85% Lime Wash.
 
 ### Navigation
-Fixed 72px strip. Transparent over the hero; after 24px of scroll it becomes hormigon-900 at 88% with blur and a 7% hairline. Links in Archivo 0.94rem at 72% Lime Wash, full on hover and when their section is in view, which also draws a 2px amber underline from the left (500ms, ease-out-expo). Mobile: a menu button opens a full-height charcoal-concrete sheet with serif 2rem links on hairline rows and a full-width amber CTA.
+Fixed 72px strip. Transparent over the hero; after 24px of scroll it becomes hormigon-900 at 88% with blur and a 7% hairline. Links in Archivo 0.94rem at 72% Lime Wash, full on hover and when their section is in view, which also draws a 2px amber underline from the left (500ms, ease-out-expo). Mobile: a menu button opens a full-height charcoal-concrete sheet with serif 2rem links on hairline rows and a full-width amber CTA. The full bar shows from 1024px; below that, the menu button.
+
+### Language switcher
+ES · EN · IT in tracked caps (0.72rem) after the nav CTA, and centred under the CTA in the mobile sheet. Other languages sit at 55% Lime Wash; the current one is full Lime Wash with the same 2px amber underline. Each link keeps the section in view (`/en#obras`). Copy lives in `dictionaries/{es,en,it}.ts`. Drawing dimensions use a decimal comma in ES/IT and a point in EN.
 
 ### Tabs
 Underlined text tabs on a hairline: Aggregate Grey at rest, Lime Wash selected, with the same 2px amber underline drawn from the left. Arrow keys move between tabs.
